@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🌟 MAHMOOD TECH - Air Drawing Pro</title>
+    
+    <!-- ربط ملف التنسيقات -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- ====== MediaPipe CDN ====== -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="mt-container">
+
+    <!-- ====== HEADER ====== -->
+    <div class="mt-header">
+        <div class="mt-brand">
+            <span class="mt-logo">🌟</span>
+            <span class="mt-title">
+                <span class="mt-sub">✦</span> MAHMOOD TECH
+            </span>
+            <span class="mt-badge">v5.0 PRO</span>
+        </div>
+
+        <div class="mt-controls">
+            <div class="mt-color-picker">
+                <div class="mt-color-grid" id="mtColorPicker"></div>
+            </div>
+
+            <button class="mt-btn mt-btn-danger" onclick="mtClear()">🗑️ <span>مسح</span></button>
+            <button class="mt-btn mt-btn-success" onclick="mtSave()">💾 <span>حفظ</span></button>
+            <button class="mt-btn mt-btn-purple" onclick="mtUndo()">↩️ <span>تراجع</span></button>
+            <button class="mt-btn mt-btn-cyan" onclick="mtExportSVG()">📐 <span>SVG</span></button>
+            <button class="mt-btn mt-btn-primary" id="mtToggleBtn" onclick="mtToggleCamera()">⏸️ <span>إيقاف</span></button>
+        </div>
+    </div>
+
+    <!-- ====== CANVAS ====== -->
+    <div class="mt-canvas-wrapper">
+        <video id="mtVideo" autoplay playsinline></video>
+        <canvas id="mtDrawingCanvas"></canvas>
+
+        <!-- HUD -->
+        <div class="mt-hud">
+            <div class="mt-hud-item">
+                <span class="mt-dot green" id="mtHudDot"></span>
+                <span id="mtHudStatus">جاري التحميل...</span>
+            </div>
+            <div class="mt-hud-item">
+                <span>🎨</span>
+                <span class="mt-color-preview" id="mtHudColor" style="background:#ffd200;"></span>
+                <span id="mtHudColorName">أصفر</span>
+            </div>
+            <div class="mt-hud-item">
+                <span>✋</span>
+                <span id="mtHudGesture">—</span>
+            </div>
+        </div>
+
+        <!-- المؤشر -->
+        <div class="mt-cursor" id="mtCursor">
+            <div class="mt-ring"></div>
+            <div class="mt-cross"></div>
+            <div class="mt-pulse"></div>
+        </div>
+    </div>
+
+    <!-- ====== STATUS BAR ====== -->
+    <div class="mt-status">
+        <div class="mt-status-item">
+            <span class="mt-icon">📊</span>
+            <span id="mtStrokeCount">الخطوط: 0</span>
+        </div>
+        <div class="mt-status-item">
+            <span class="mt-icon">✋</span>
+            <span id="mtGestureDisplay">الإشارة: —</span>
+        </div>
+        <div class="mt-brush-control">
+            <label>📏 الحجم</label>
+            <input type="range" id="mtBrushSize" min="1" max="50" value="6">
+            <span class="mt-brush-value" id="mtBrushDisplay">6</span>
+        </div>
+        <div class="mt-status-item">
+            <span class="mt-icon">🔄</span>
+            <span id="mtFpsDisplay">FPS: 0</span>
+        </div>
+        <div class="mt-status-item">
+            <span class="mt-icon">💾</span>
+            <span id="mtHistoryCount">تاريخ: 0</span>
+        </div>
+        <div class="mt-status-item">
+            <span class="mt-icon">🎯</span>
+            <span id="mtModeDisplay">وضع: رسم</span>
+        </div>
+    </div>
+
+    <!-- ====== COMMANDS ====== -->
+    <div class="mt-commands">
+        <div class="mt-cmd"><span class="mt-cmd-icon">☝️</span> رسم</div>
+        <div class="mt-cmd"><span class="mt-cmd-icon">✊</span> مسح موضعي</div>
+        <div class="mt-cmd"><span class="mt-cmd-icon">✌️</span> تغيير اللون</div>
+        <div class="mt-cmd"><span class="mt-cmd-icon">🖐️</span> مسح الكل</div>
+        <div class="mt-cmd"><span class="mt-cmd-icon">🤙</span> تصغير</div>
+        <div class="mt-cmd"><span class="mt-cmd-icon">🤘</span> تكبير</div>
+        <div class="mt-cmd"><span class="mt-cmd-icon">👌</span> تراجع</div>
+        <div class="mt-cmd"><span class="mt-cmd-icon">🖖</span> معلومات</div>
+        <div class="mt-cmd"><span class="mt-cmd-icon">🤞</span> وضع ممحاة</div>
+    </div>
+</div>
+
+<!-- ====== TOOLTIP ====== -->
+<div class="mt-tooltip" id="mtTooltip">🌟 MAHMOOD TECH - Air Drawing Pro</div>
+
+<!-- ربط ملف الجافاسكريبت -->
+<script src="script.js"></script>
+
+</body>
+</html>
